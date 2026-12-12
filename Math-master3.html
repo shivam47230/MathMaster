@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathMaster — Master Your Maths!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PEACEFUL COLOR PALETTE (Light Blue, White, Soft Purple)
+       ========================================================================== */
+    :root {
+      --bg-page: #eff6ff;
+      --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 52%, #e0e7ff 100%);
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #f8fafc;
+      --bg-accent-blue: #dbeafe;
+      --bg-accent-purple: #ede9fe;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+      --border-color: #dbeafe;
+      --border-strong: #bfdbfe;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary-blue: #3b82f6;
+      --primary-blue-hover: #2563eb;
+      --primary-purple: #8b5cf6;
+      --primary-purple-hover: #7c3aed;
+      --hero-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --success-bg: #dcfce7;
+      --success-border: #22c55e;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-border: #ef4444;
+      --error-text: #b91c1c;
+      --warning-bg: #fef3c7;
+      --warning-border: #f59e0b;
+      --warning-text: #b45309;
+      --revealed-bg: #f3e8ff;
+      --revealed-border: #a855f7;
+      --revealed-text: #6b21a8;
+      --shadow-sm: 0 2px 8px rgba(59, 130, 246, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(59, 130, 246, 0.09), 0 8px 10px -6px rgba(139, 92, 246, 0.05);
+      --shadow-lg: 0 20px 35px -10px rgba(59, 130, 246, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-gradient: linear-gradient(135deg, #0b1120 0%, #17153b 55%, #0f172a 100%);
+      --bg-surface: #162032;
+      --bg-surface-soft: #1e293b;
+      --bg-accent-blue: rgba(59, 130, 246, 0.18);
+      --bg-accent-purple: rgba(139, 92, 246, 0.2);
+      --bg-nav: rgba(11, 17, 32, 0.92);
+      --border-color: #29364f;
+      --border-strong: #3a4d70;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary-blue: #3b82f6;
+      --primary-blue-hover: #60a5fa;
+      --primary-purple: #8b5cf6;
+      --primary-purple-hover: #a78bfa;
+      --hero-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      --success-bg: rgba(34, 197, 94, 0.18);
+      --success-border: #22c55e;
+      --success-text: #4ade80;
+      --error-bg: rgba(239, 68, 68, 0.18);
+      --error-border: #ef4444;
+      --error-text: #f87171;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --warning-border: #f59e0b;
+      --warning-text: #fbbf24;
+      --revealed-bg: rgba(168, 85, 247, 0.2);
+      --revealed-border: #a855f7;
+      --revealed-text: #d8b4fe;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       2. RESET, ANIMATIONS & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake-anim {
+      animation: shake 0.32s ease-in-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       3. STICKY TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--hero-gradient);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand span.accent {
+      background: var(--hero-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.2rem 0;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      color: var(--primary-blue);
+      background: var(--bg-accent-blue);
+    }
+
+    .nav-btn.active {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary-purple);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. MAIN LAYOUT & HOMEPAGE DASHBOARD
+       ========================================================================== */
+    .main-container {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      flex: 1;
+    }
+
+    .page-section {
+      animation: fadeSlideUp 0.3s ease-out;
+    }
+
+    .hero-banner {
+      background: var(--hero-gradient);
+      border-radius: var(--radius-xl);
+      padding: 2.75rem 2.25rem;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-banner::before,
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.11);
+      pointer-events: none;
+    }
+
+    .hero-banner::before {
+      width: 260px;
+      height: 260px;
+      top: -80px;
+      right: -40px;
+    }
+
+    .hero-banner::after {
+      width: 180px;
+      height: 180px;
+      bottom: -60px;
+      left: 14%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.95rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-banner p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-purple);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon.blue {
+      background: var(--bg-accent-blue);
+      color: var(--primary-blue);
+    }
+
+    .card-icon.purple {
+      background: var(--bg-accent-purple);
+      color: var(--primary-purple);
+    }
+
+    .range-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .range-badge.blue {
+      background: var(--bg-accent-blue);
+      color: var(--primary-blue);
+    }
+
+    .range-badge.purple {
+      background: var(--bg-accent-purple);
+      color: var(--primary-purple);
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.45rem;
+      flex-grow: 1;
+    }
+
+    /* ==========================================================================
+       5. SHARED UI COMPONENTS (Buttons, Panels, Inputs, Concept Boxes)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.18rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.72rem;
+      font-size: 0.79rem;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-purple {
+      background: var(--primary-purple);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: var(--primary-purple-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-gradient {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-gradient:hover:not(:disabled) {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary-blue);
+      color: var(--text-primary);
+    }
+
+    .btn-reveal {
+      background: var(--revealed-bg);
+      color: var(--revealed-text);
+      border: 1px solid var(--revealed-border);
+    }
+
+    .btn-reveal:hover:not(:disabled) {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    .btn-reveal.pulse-hint {
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+      font-weight: 700;
+    }
+
+    .section-header {
+      margin-bottom: 1.35rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.32rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .concept-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary-purple);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.3rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .concept-icon {
+      color: var(--primary-purple);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .concept-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .concept-box strong {
+      color: var(--text-primary);
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.45rem;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .input-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .number-input {
+      padding: 0.65rem 0.92rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface-soft);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .number-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.22rem;
+      gap: 0.22rem;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .seg-btn:hover {
+      color: var(--primary-blue);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-purple);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.28);
+    }
+
+    .error-msg {
+      margin-top: 0.9rem;
+      padding: 0.72rem 1rem;
+      border-radius: 11px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       6. SHARED PRACTICE ENGINE UI (Tables, Squares, Cubes)
+       ========================================================================== */
+    .practice-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .stat-pill {
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stat-pill.green {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .stat-pill.red {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .stat-pill.purple {
+      background: var(--revealed-bg);
+      color: var(--revealed-text);
+    }
+
+    .batch-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .batch-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--hero-gradient);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .completion-banner {
+      background: linear-gradient(135deg, var(--success-bg), var(--bg-accent-purple));
+      border: 1.5px solid var(--success-border);
+      border-radius: 15px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .completion-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--success-text);
+      font-size: 0.96rem;
+    }
+
+    .practice-rows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .practice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 13px;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .practice-row.solved {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .practice-row.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .practice-row.revealed {
+      background: var(--revealed-bg);
+      border-color: var(--revealed-border);
+    }
+
+    .practice-row.jumped-highlight {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+      border-color: var(--primary-blue);
+    }
+
+    .row-left-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      min-width: 112px;
+    }
+
+    .row-equation {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .row-sub-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .practice-row.solved .row-sub-step {
+      color: var(--success-text);
+    }
+
+    .practice-row.revealed .row-sub-step {
+      color: var(--revealed-text);
+    }
+
+    .row-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .row-answer-input {
+      width: 98px;
+      padding: 0.46rem 0.65rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .row-answer-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .practice-row.solved .row-answer-input {
+      border-color: var(--success-border);
+      color: var(--success-text);
+      background: var(--bg-surface);
+    }
+
+    .practice-row.wrong .row-answer-input {
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .practice-row.revealed .row-answer-input {
+      border-color: var(--revealed-border);
+      color: var(--revealed-text);
+      background: var(--bg-surface);
+    }
+
+    .row-status-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-status-tag.ok {
+      color: var(--success-text);
+    }
+
+    .row-status-tag.err {
+      color: var(--error-text);
+    }
+
+    .row-status-tag.shown {
+      color: var(--revealed-text);
+    }
+
+    /* ==========================================================================
+       7. QUIZ MODE (SETUP, TYPED ANSWER + AUTO-ADVANCE, RESULTS)
+       ========================================================================== */
+    .quiz-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1rem;
+      margin: 0.85rem 0 1.5rem;
+    }
+
+    .quiz-cat-card {
+      text-align: left;
+      background: var(--bg-surface-soft);
+      border: 2px solid var(--border-color);
+      border-radius: 15px;
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    .quiz-cat-card:hover {
+      border-color: var(--primary-blue);
+      transform: translateY(-2px);
+    }
+
+    .quiz-cat-card.selected {
+      background: var(--bg-accent-blue);
+      border-color: var(--primary-blue);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.14);
+    }
+
+    .quiz-cat-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .quiz-cat-card span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .quiz-options-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .difficulty-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+
+    .diff-btn {
+      flex: 1 1 85px;
+      padding: 0.68rem 0.85rem;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface-soft);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .diff-btn:hover {
+      border-color: var(--primary-purple);
+    }
+
+    .diff-btn.selected {
+      background: var(--bg-accent-purple);
+      border-color: var(--primary-purple);
+      color: var(--primary-purple);
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .quiz-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .hud-badge {
+      padding: 0.4rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hud-badge.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .hud-badge.incorrect {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .hud-badge.shown {
+      background: var(--revealed-bg);
+      color: var(--revealed-text);
+    }
+
+    .hud-badge.timer {
+      background: var(--bg-accent-blue);
+      color: var(--primary-blue);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hud-badge.timer.warning {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .hud-badge.timer.danger {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--hero-gradient);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 1.85rem 1.25rem;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.35rem;
+      transition: var(--transition);
+    }
+
+    .question-box.state-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .question-box.state-wrong {
+      border-color: var(--error-border);
+    }
+
+    .question-box.state-revealed {
+      background: var(--revealed-bg);
+      border-color: var(--revealed-border);
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-purple);
+      background: var(--bg-accent-purple);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .question-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.55rem, 4vw, 2.3rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-answer-entry {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .quiz-typed-input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .quiz-typed-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+    }
+
+    .quiz-typed-input.input-correct {
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .quiz-typed-input.input-wrong {
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .quiz-typed-input.input-revealed {
+      border-color: var(--revealed-border);
+      color: var(--revealed-text);
+    }
+
+    .quiz-feedback {
+      padding: 0.95rem 1.2rem;
+      border-radius: 13px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quiz-feedback.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .quiz-feedback.error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .quiz-feedback.revealed {
+      background: var(--revealed-bg);
+      border: 1px solid var(--revealed-border);
+      color: var(--revealed-text);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .quiz-primary-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Results Screen */
+    .results-hero {
+      text-align: center;
+      padding: 1.5rem 1rem 1.75rem;
+    }
+
+    .score-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: var(--hero-gradient);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.15rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .score-ring .big-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-ring .sub-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.92;
+    }
+
+    .stats-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .stat-tile {
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .stat-tile .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-tile .lbl {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       8. FOOTER & RESPONSIVE TWEAKS
+       ========================================================================== */
+    .footer {
+      text-align: center;
+      padding: 1.35rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner {
+        padding: 2rem 1.4rem;
+      }
+      .panel {
+        padding: 1.2rem;
+      }
+      .practice-rows-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .quiz-primary-btns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <button type="button" class="brand" onclick="Navigation.goTo('home')" aria-label="MathMaster Home">
+        <span class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 17h16M9 3v18M15 3v18" />
+          </svg>
+        </span>
+        <span>Math<span class="accent">Master</span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-target="home" onclick="Navigation.goTo('home')">Home</button>
+        <button type="button" class="nav-btn" data-target="tables" onclick="Navigation.goTo('tables')">Tables (1–100)</button>
+        <button type="button" class="nav-btn" data-target="squares" onclick="Navigation.goTo('squares')">Squares (1–50)</button>
+        <button type="button" class="nav-btn" data-target="cubes" onclick="Navigation.goTo('cubes')">Cubes (1–30)</button>
+        <button type="button" class="nav-btn" data-target="quiz" onclick="Navigation.goTo('quiz')">Quiz Mode</button>
+      </nav>
+
+      <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="ThemeManager.toggle()" aria-label="Toggle Light or Dark Mode" title="Toggle Dark / Light Mode">
+        <svg id="iconSun" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- 1. HOMEPAGE DASHBOARD -->
+    <section id="section-home" class="page-section">
+      <div class="hero-banner">
+        <div class="hero-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Active Recall &amp; Rapid Mental Maths
+        </div>
+        <h1>Master Your Maths!</h1>
+        <p>Learn multiplication tables, squares, cubes and improve your calculation skills.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Card 1: Multiplication Tables -->
+        <article class="feature-card">
+          <div>
+            <div class="card-top-row">
+              <div class="card-icon blue">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="3" y1="15" x2="21" y2="15"></line>
+                  <line x1="9" y1="3" x2="9" y2="21"></line>
+                  <line x1="15" y1="3" x2="15" y2="21"></line>
+                </svg>
+              </div>
+              <span class="range-badge blue">1–100 • Max 25×</span>
+            </div>
+            <h3>Multiplication Tables</h3>
+            <p>Practice tables from 1 to 100 up to 25 times with automatic cursor advancement, unlimited retries, and Show Answer helpers.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="Navigation.goTo('tables', true)">Practice Tables</button>
+        </article>
+
+        <!-- Card 2: Squares of Numbers -->
+        <article class="feature-card">
+          <div>
+            <div class="card-top-row">
+              <div class="card-icon purple">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <path d="M9 9h6v6H9z"></path>
+                </svg>
+              </div>
+              <span class="range-badge purple">1² to 50²</span>
+            </div>
+            <h3>Squares of Numbers</h3>
+            <p>Type the square of each number from 1 to 50, verify full <span class="mono">n × n</span> expansions, and jump automatically to the next square.</p>
+          </div>
+          <button type="button" class="btn btn-purple" onclick="Navigation.goTo('squares', true)">Practice Squares</button>
+        </article>
+
+        <!-- Card 3: Cubes of Numbers -->
+        <article class="feature-card">
+          <div>
+            <div class="card-top-row">
+              <div class="card-icon blue">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span class="range-badge blue">1³ to 30³</span>
+            </div>
+            <h3>Cubes of Numbers</h3>
+            <p>Type the cube of each number from 1 to 30, see complete <span class="mono">n × n × n</span> steps, and auto-advance to the next cube.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="Navigation.goTo('cubes', true)">Practice Cubes</button>
+        </article>
+
+        <!-- Card 4: Quiz Mode -->
+        <article class="feature-card">
+          <div>
+            <div class="card-top-row">
+              <div class="card-icon purple">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <span class="range-badge purple">30s Timer • Typed</span>
+            </div>
+            <h3>Quiz Mode</h3>
+            <p>Test your speed with dynamic typed-answer quizzes across Tables, Squares, Cubes, or Mixed mode with unlimited retries.</p>
+          </div>
+          <button type="button" class="btn btn-gradient" onclick="Navigation.goTo('quiz', true)">Start Quiz</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. MULTIPLICATION TABLES SECTION (1–100, Max 25×) -->
+    <section id="section-tables" class="page-section hidden">
+      <div class="section-header">
+        <h2>Multiplication Tables (1–100)</h2>
+        <p>Write the product for each row—typing the exact answer advances the cursor automatically to the next row.</p>
+      </div>
+
+      <div class="concept-box">
+        <span class="concept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </span>
+        <p><strong>What is a Multiplication Table?</strong> A multiplication table lists repeated additions of a number <span class="mono">N</span> (<span class="mono">N × 1, N × 2, ...</span>). Type each answer directly; if wrong, retry as many times as needed or click <strong>Show Answer</strong>.</p>
+      </div>
+
+      <div class="panel">
+        <div class="controls-row">
+          <!-- Table Number 1–100 -->
+          <div class="input-group">
+            <label for="tableNumberInput">Table Number (1–100)</label>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="TablesModule.stepTable(-1)" title="Previous Table">−1</button>
+              <input type="number" id="tableNumberInput" class="number-input" style="width: 98px; text-align: center;" min="1" max="100" value="7" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="TablesModule.stepTable(1)" title="Next Table">+1</button>
+            </div>
+          </div>
+
+          <!-- Multiples Limit (Max 25 Times) -->
+          <div class="input-group">
+            <label for="tableCustomMultiplesInput">Multiples Range (Max Limit: 25 Times)</label>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;">
+              <div class="segmented-control" role="group" aria-label="Preset Multiples">
+                <button type="button" class="seg-btn active" data-mult="10" onclick="TablesModule.setMultiples(10)">10 Times</button>
+                <button type="button" class="seg-btn" data-mult="15" onclick="TablesModule.setMultiples(15)">15 Times</button>
+                <button type="button" class="seg-btn" data-mult="20" onclick="TablesModule.setMultiples(20)">20 Times</button>
+                <button type="button" class="seg-btn" data-mult="25" onclick="TablesModule.setMultiples(25)">25 Times (Max)</button>
+              </div>
+              <input type="number" id="tableCustomMultiplesInput" class="number-input" style="width: 88px; text-align: center; padding: 0.48rem 0.6rem;" min="1" max="25" value="10" placeholder="1–25" title="Custom multiples (1 to 25)" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" onclick="TablesModule.loadTable()">Load Table</button>
+            <button type="button" class="btn btn-secondary" onclick="TablesModule.reset()">Reset</button>
+          </div>
+        </div>
+
+        <div id="tableError" class="error-msg hidden" role="alert"></div>
+      </div>
+
+      <!-- Interactive Table Workspace -->
+      <div class="panel">
+        <div class="practice-header-bar">
+          <div>
+            <h3 id="tableHeading" style="font-size: 1.25rem; font-weight: 800;">Table of 7 (1 to 10 Times)</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Type exact product to auto-advance to the next row.</p>
+          </div>
+
+          <div class="stats-strip">
+            <span class="stat-pill green">Solved: <span id="tblSolved" class="mono">0</span>/<span id="tblTotal" class="mono">10</span></span>
+            <span class="stat-pill red">Wrong Tries: <span id="tblWrong" class="mono">0</span></span>
+            <span class="stat-pill purple">Shown: <span id="tblShown" class="mono">0</span></span>
+            <button type="button" class="btn btn-reveal btn-sm" onclick="TablesModule.showAll()">Show All Answers</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="TablesModule.reset()">Reset</button>
+          </div>
+        </div>
+
+        <div class="batch-progress-track">
+          <div id="tblProgressFill" class="batch-progress-fill"></div>
+        </div>
+
+        <div id="tblCompletionBanner" class="completion-banner hidden"></div>
+
+        <div id="tblPracticeGrid" class="practice-rows-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. SQUARES SECTION (1–50) -->
+    <section id="section-squares" class="page-section hidden">
+      <div class="section-header">
+        <h2>Squares of Numbers (1–50)</h2>
+        <p>Type the square of each number—when right, the full calculation step appears and the cursor jumps to the next square.</p>
+      </div>
+
+      <div class="concept-box">
+        <span class="concept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+          </svg>
+        </span>
+        <p><strong>What is a Square Number?</strong> Squaring a number (<span class="mono">n² = n × n</span>) multiplies the number by itself (for example, <span class="mono">8² = 8 × 8 = 64</span>). Enter each square below and advance automatically!</p>
+      </div>
+
+      <div class="panel">
+        <div class="controls-row">
+          <!-- Range Presets -->
+          <div class="input-group">
+            <label>Select Range (1–50)</label>
+            <div class="segmented-control" role="group" aria-label="Squares Range">
+              <button type="button" class="seg-btn active" data-sqrange="1-10" onclick="SquaresModule.setRange(1, 10, '1-10')">1–10</button>
+              <button type="button" class="seg-btn" data-sqrange="11-20" onclick="SquaresModule.setRange(11, 20, '11-20')">11–20</button>
+              <button type="button" class="seg-btn" data-sqrange="21-30" onclick="SquaresModule.setRange(21, 30, '21-30')">21–30</button>
+              <button type="button" class="seg-btn" data-sqrange="31-40" onclick="SquaresModule.setRange(31, 40, '31-40')">31–40</button>
+              <button type="button" class="seg-btn" data-sqrange="41-50" onclick="SquaresModule.setRange(41, 50, '41-50')">41–50</button>
+              <button type="button" class="seg-btn" data-sqrange="1-50" onclick="SquaresModule.setRange(1, 50, '1-50')">All 1–50</button>
+            </div>
+          </div>
+
+          <!-- Quick Jump Input -->
+          <div class="input-group">
+            <label for="sqJumpInput">Quick Jump (1–50)</label>
+            <div style="display: flex; align-items: center; gap: 0.45rem;">
+              <input type="number" id="sqJumpInput" class="number-input" style="width: 100px; text-align: center;" min="1" max="50" placeholder="1–50" />
+              <button type="button" class="btn btn-purple" onclick="SquaresModule.quickJump()">Jump</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="squareError" class="error-msg hidden" role="alert"></div>
+      </div>
+
+      <!-- Interactive Squares Workspace -->
+      <div class="panel">
+        <div class="practice-header-bar">
+          <div>
+            <h3 id="sqHeading" style="font-size: 1.25rem; font-weight: 800;">Squares Practice: 1² to 10²</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Type exact square to reveal <span class="mono">n × n</span> and jump to the next square.</p>
+          </div>
+
+          <div class="stats-strip">
+            <span class="stat-pill green">Solved: <span id="sqSolved" class="mono">0</span>/<span id="sqTotal" class="mono">10</span></span>
+            <span class="stat-pill red">Wrong Tries: <span id="sqWrong" class="mono">0</span></span>
+            <span class="stat-pill purple">Shown: <span id="sqShown" class="mono">0</span></span>
+            <button type="button" class="btn btn-reveal btn-sm" onclick="SquaresModule.showAll()">Show All Answers</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="SquaresModule.reset()">Reset</button>
+          </div>
+        </div>
+
+        <div class="batch-progress-track">
+          <div id="sqProgressFill" class="batch-progress-fill"></div>
+        </div>
+
+        <div id="sqCompletionBanner" class="completion-banner hidden"></div>
+
+        <div id="sqPracticeGrid" class="practice-rows-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. CUBES SECTION (1–30) -->
+    <section id="section-cubes" class="page-section hidden">
+      <div class="section-header">
+        <h2>Cubes of Numbers (1–30)</h2>
+        <p>Type the cube of each number—when right, the full expansion appears and the cursor jumps to the next cube.</p>
+      </div>
+
+      <div class="concept-box">
+        <span class="concept-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          </svg>
+        </span>
+        <p><strong>What is a Cube Number?</strong> Cubing a number (<span class="mono">n³ = n × n × n</span>) multiplies the number by itself three times (for example, <span class="mono">4³ = 4 × 4 × 4 = 64</span>). Enter each cube below and advance automatically!</p>
+      </div>
+
+      <div class="panel">
+        <div class="controls-row">
+          <!-- Range Presets -->
+          <div class="input-group">
+            <label>Select Range (1–30)</label>
+            <div class="segmented-control" role="group" aria-label="Cubes Range">
+              <button type="button" class="seg-btn active" data-cbrange="1-10" onclick="CubesModule.setRange(1, 10, '1-10')">1–10</button>
+              <button type="button" class="seg-btn" data-cbrange="11-20" onclick="CubesModule.setRange(11, 20, '11-20')">11–20</button>
+              <button type="button" class="seg-btn" data-cbrange="21-30" onclick="CubesModule.setRange(21, 30, '21-30')">21–30</button>
+              <button type="button" class="seg-btn" data-cbrange="1-30" onclick="CubesModule.setRange(1, 30, '1-30')">All 1–30</button>
+            </div>
+          </div>
+
+          <!-- Quick Jump Input -->
+          <div class="input-group">
+            <label for="cbJumpInput">Quick Jump (1–30)</label>
+            <div style="display: flex; align-items: center; gap: 0.45rem;">
+              <input type="number" id="cbJumpInput" class="number-input" style="width: 100px; text-align: center;" min="1" max="30" placeholder="1–30" />
+              <button type="button" class="btn btn-primary" onclick="CubesModule.quickJump()">Jump</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cubeError" class="error-msg hidden" role="alert"></div>
+      </div>
+
+      <!-- Interactive Cubes Workspace -->
+      <div class="panel">
+        <div class="practice-header-bar">
+          <div>
+            <h3 id="cbHeading" style="font-size: 1.25rem; font-weight: 800;">Cubes Practice: 1³ to 10³</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Type exact cube to reveal <span class="mono">n × n × n</span> and jump to the next cube.</p>
+          </div>
+
+          <div class="stats-strip">
+            <span class="stat-pill green">Solved: <span id="cbSolved" class="mono">0</span>/<span id="cbTotal" class="mono">10</span></span>
+            <span class="stat-pill red">Wrong Tries: <span id="cbWrong" class="mono">0</span></span>
+            <span class="stat-pill purple">Shown: <span id="cbShown" class="mono">0</span></span>
+            <button type="button" class="btn btn-reveal btn-sm" onclick="CubesModule.showAll()">Show All Answers</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="CubesModule.reset()">Reset</button>
+          </div>
+        </div>
+
+        <div class="batch-progress-track">
+          <div id="cbProgressFill" class="batch-progress-fill"></div>
+        </div>
+
+        <div id="cbCompletionBanner" class="completion-banner hidden"></div>
+
+        <div id="cbPracticeGrid" class="practice-rows-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE QUIZ MODE SECTION -->
+    <section id="section-quiz" class="page-section hidden">
+      <div class="section-header">
+        <h2>Interactive Quiz Mode</h2>
+        <p>Type your answer directly—correct entries automatically move to the next question, and wrong answers allow unlimited retries.</p>
+      </div>
+
+      <!-- STEP A: QUIZ SETUP -->
+      <div id="quizSetupView" class="panel">
+        <h3 style="font-size: 1.12rem; font-weight: 700;">1. Choose Quiz Category</h3>
+        <div class="quiz-setup-grid" role="radiogroup" aria-label="Quiz Category">
+          <button type="button" class="quiz-cat-card selected" data-category="tables" onclick="QuizEngine.selectCategory('tables')">
+            <h4>Multiplication Tables (1–100)</h4>
+            <span>Products up to your selected multiples cap</span>
+          </button>
+          <button type="button" class="quiz-cat-card" data-category="squares" onclick="QuizEngine.selectCategory('squares')">
+            <h4>Squares (1–50)</h4>
+            <span>Square values for numbers 1 to 50</span>
+          </button>
+          <button type="button" class="quiz-cat-card" data-category="cubes" onclick="QuizEngine.selectCategory('cubes')">
+            <h4>Cubes (1–30)</h4>
+            <span>Cube values for numbers 1 to 30</span>
+          </button>
+          <button type="button" class="quiz-cat-card" data-category="mixed" onclick="QuizEngine.selectCategory('mixed')">
+            <h4>Mixed Quiz</h4>
+            <span>Random blend of tables, squares &amp; cubes</span>
+          </button>
+        </div>
+
+        <div class="quiz-options-row">
+          <!-- Difficulty -->
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700;">2. Difficulty Level</h3>
+            <div class="difficulty-pills" role="radiogroup" aria-label="Quiz Difficulty">
+              <button type="button" class="diff-btn selected" data-diff="easy" onclick="QuizEngine.selectDifficulty('easy')">Easy</button>
+              <button type="button" class="diff-btn" data-diff="medium" onclick="QuizEngine.selectDifficulty('medium')">Medium</button>
+              <button type="button" class="diff-btn" data-diff="hard" onclick="QuizEngine.selectDifficulty('hard')">Hard</button>
+            </div>
+          </div>
+
+          <!-- Question Count -->
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700;">3. Question Count</h3>
+            <div class="difficulty-pills" role="radiogroup" aria-label="Question Count">
+              <button type="button" class="diff-btn" data-qcount="5" onclick="QuizEngine.selectQuestionCount(5)">5 Questions</button>
+              <button type="button" class="diff-btn selected" data-qcount="10" onclick="QuizEngine.selectQuestionCount(10)">10 Questions</button>
+              <button type="button" class="diff-btn" data-qcount="15" onclick="QuizEngine.selectQuestionCount(15)">15 Questions</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Multiples Cap (Max 25) -->
+        <div id="quizMultiplesConfig" style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.55rem;">4. Table Multiples Cap (Max: 25)</h3>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+            <div class="segmented-control" role="group" aria-label="Quiz Multiples Limit">
+              <button type="button" class="seg-btn active" data-qmult="10" onclick="QuizEngine.setMultiplesLimit(10)">10</button>
+              <button type="button" class="seg-btn" data-qmult="15" onclick="QuizEngine.setMultiplesLimit(15)">15</button>
+              <button type="button" class="seg-btn" data-qmult="20" onclick="QuizEngine.setMultiplesLimit(20)">20</button>
+              <button type="button" class="seg-btn" data-qmult="25" onclick="QuizEngine.setMultiplesLimit(25)">25 (Max)</button>
+            </div>
+            <input type="number" id="quizCustomMultInput" class="number-input" style="width: 92px; text-align: center; padding: 0.48rem 0.6rem;" min="1" max="25" value="10" placeholder="1–25" />
+          </div>
+          <div id="quizSetupError" class="error-msg hidden" role="alert"></div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600;">30s Per Question • Auto-Advance on Correct • Show Answer Helper</span>
+          <button type="button" class="btn btn-gradient" onclick="QuizEngine.startQuiz()">Start Quiz</button>
+        </div>
+      </div>
+
+      <!-- STEP B: ACTIVE QUIZ -->
+      <div id="quizActiveView" class="panel hidden">
+        <div class="quiz-hud">
+          <span id="quizProgressLabel" style="font-weight: 700; font-size: 0.98rem;">Question 1 of 10</span>
+          <div class="quiz-badges">
+            <span class="hud-badge correct">Correct: <span id="quizSolvedCount" class="mono">0</span></span>
+            <span class="hud-badge incorrect">Incorrect / Shown: <span id="quizIncorrectTotalCount" class="mono">0</span></span>
+            <span id="quizTimerBadge" class="hud-badge timer">30s</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill" style="width: 10%;"></div>
+        </div>
+
+        <div id="quizQuestionBox" class="question-box">
+          <span id="quizTopicTag" class="question-tag">Multiplication Tables</span>
+          <div id="quizQuestionText" class="question-text">12 × 8 = ?</div>
+
+          <div class="quiz-answer-entry">
+            <label for="quizAnswerInput" style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.45rem;">
+              Type your answer (auto-advances when exact!)
+            </label>
+            <input
+              type="number"
+              inputmode="numeric"
+              id="quizAnswerInput"
+              class="quiz-typed-input"
+              placeholder="Enter answer..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div id="quizFeedbackBox" class="quiz-feedback hidden" role="status"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-secondary" onclick="QuizEngine.resetToSetup()">Exit / Reset Quiz</button>
+          <div class="quiz-primary-btns">
+            <button type="button" id="quizSubmitBtn" class="btn btn-primary" onclick="QuizEngine.submitAnswer()">Submit Answer</button>
+            <button type="button" id="quizShowAnswerBtn" class="btn btn-reveal" onclick="QuizEngine.revealAnswer()">Show Answer</button>
+            <button type="button" id="quizNextBtn" class="btn btn-purple hidden" onclick="QuizEngine.nextQuestion()">Next Question</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP C: QUIZ RESULTS SCREEN -->
+      <div id="quizResultsView" class="panel hidden">
+        <div class="results-hero">
+          <div class="score-ring">
+            <span id="resAccuracyRing" class="big-pct">80%</span>
+            <span class="sub-lbl">Accuracy</span>
+          </div>
+          <h3 id="resHeadline" style="font-size: 1.55rem; font-weight: 800; margin-bottom: 0.35rem;">Great Job!</h3>
+          <p style="color: var(--text-secondary); font-size: 0.96rem;">Here is your complete quiz breakdown.</p>
+        </div>
+
+        <div class="stats-summary-grid">
+          <div class="stat-tile">
+            <div id="resTotal" class="val">10</div>
+            <div class="lbl">Total Questions</div>
+          </div>
+          <div class="stat-tile">
+            <div id="resSolved" class="val" style="color: var(--success-text);">8</div>
+            <div class="lbl">Correct Answers</div>
+          </div>
+          <div class="stat-tile">
+            <div id="resIncorrectOrShown" class="val" style="color: var(--error-text);">2</div>
+            <div class="lbl">Incorrect / Revealed</div>
+          </div>
+          <div class="stat-tile">
+            <div id="resWrongTries" class="val" style="color: var(--warning-text);">3</div>
+            <div class="lbl">Wrong Attempts</div>
+          </div>
+          <div class="stat-tile">
+            <div id="resAccuracy" class="val" style="color: var(--primary-blue);">80%</div>
+            <div class="lbl">Accuracy Percentage</div>
+          </div>
+          <div class="stat-tile">
+            <div id="resFinalScore" class="val" style="color: var(--primary-purple);">80 pts</div>
+            <div class="lbl">Final Score</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-gradient" onclick="QuizEngine.startQuiz()">Restart Quiz</button>
+          <button type="button" class="btn btn-secondary" onclick="QuizEngine.resetToSetup()">Change Settings</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    MathMaster — Interactive Maths Learning Platform • Tables (1–100), Squares (1–50), Cubes (1–30) &amp; Typed-Answer Quiz Mode
+  </footer>
+
+  <!-- ========================================================================
+       MODULAR JAVASCRIPT ENGINE
+       ======================================================================== -->
+  <script>
+    /**
+     * 1. ThemeManager: Persistent Light Mode / Dark Mode toggle.
+     */
+    const ThemeManager = (() => {
+      const STORAGE_KEY = 'mathmaster_theme_v3';
+
+      function apply(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const sun = document.getElementById('iconSun');
+        const moon = document.getElementById('iconMoon');
+        if (theme === 'dark') {
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch (e) { /* Ignore storage restrictions */ }
+      }
+
+      function init() {
+        let saved = 'light';
+        try {
+          saved = localStorage.getItem(STORAGE_KEY) || 'light';
+        } catch (e) { /* Default light */ }
+        apply(saved);
+      }
+
+      function toggle() {
+        const current = document.documentElement.getAttribute('data-theme');
+        apply(current === 'dark' ? 'light' : 'dark');
+      }
+
+      return { init, toggle };
+    })();
+
+    /**
+     * 2. SharedPracticeEngine: Reusable active-recall practice grid factory
+     *    powering Multiplication Tables, Squares, and Cubes identically:
+     *    - Immediate validation & auto-advance cursor to next unsolved item
+     *    - Smart prefix tolerance for multi-digit numbers
+     *    - Unlimited retries on wrong answers with shake & red cue
+     *    - Per-row "Show Answer" button + "Show All Answers" + "Reset"
+     *    - Batch completion banner with 1-click progression to next batch
+     */
+    function createPracticeSession(config) {
+      const state = {
+        items: [],         // [{ id, prompt, stepText, answer }]
+        status: {},        // id -> 'unsolved' | 'solved' | 'wrong' | 'revealed'
+        wrongAttempts: 0
+      };
+
+      function updateHud() {
+        const total = state.items.length;
+        let solved = 0;
+        let shown = 0;
+
+        state.items.forEach((item) => {
+          const st = state.status[item.id];
+          if (st === 'solved') solved++;
+          else if (st === 'revealed') shown++;
+        });
+
+        document.getElementById(config.solvedElId).textContent = solved;
+        document.getElementById(config.totalElId).textContent = total;
+        document.getElementById(config.wrongElId).textContent = state.wrongAttempts;
+        document.getElementById(config.shownElId).textContent = shown;
+
+        const completedCount = solved + shown;
+        const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+        document.getElementById(config.progressElId).style.width = `${pct}%`;
+
+        const banner = document.getElementById(config.bannerElId);
+        if (total > 0 && completedCount === total) {
+          const nextInfo = config.getNextBatchInfo ? config.getNextBatchInfo() : null;
+          banner.innerHTML = `
+            <div class="completion-banner-text">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Batch Complete! (${solved} Solved${shown > 0 ? `, ${shown} Shown` : ''})</span>
+            </div>
+            ${nextInfo ? `<button type="button" class="btn btn-gradient btn-sm" id="${config.prefix}-next-batch-btn">${nextInfo.label} →</button>` : ''}
+          `;
+          banner.classList.remove('hidden');
+          if (nextInfo) {
+            const nextBtn = document.getElementById(`${config.prefix}-next-batch-btn`);
+            if (nextBtn) nextBtn.onclick = () => nextInfo.action();
+          }
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function focusNextUnsolved(currentIndex) {
+        for (let i = currentIndex + 1; i < state.items.length; i++) {
+          const item = state.items[i];
+          if (state.status[item.id] !== 'solved' && state.status[item.id] !== 'revealed') {
+            const inp = document.getElementById(`${config.prefix}-input-${item.id}`);
+            if (inp) {
+              inp.focus();
+              inp.select();
+              return;
+            }
+          }
+        }
+        // Wrap around from start if earlier items remain unsolved
+        for (let i = 0; i < currentIndex; i++) {
+          const item = state.items[i];
+          if (state.status[item.id] !== 'solved' && state.status[item.id] !== 'revealed') {
+            const inp = document.getElementById(`${config.prefix}-input-${item.id}`);
+            if (inp) {
+              inp.focus();
+              inp.select();
+              return;
+            }
+          }
+        }
+      }
+
+      function focusItem(id, highlight = false) {
+        const row = document.getElementById(`${config.prefix}-row-${id}`);
+        const inp = document.getElementById(`${config.prefix}-input-${id}`);
+        if (row && highlight) {
+          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          row.classList.add('jumped-highlight');
+          setTimeout(() => row.classList.remove('jumped-highlight'), 1200);
+        }
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+      }
+
+      function markSolved(idx) {
+        const item = state.items[idx];
+        if (!item) return;
+        state.status[item.id] = 'solved';
+
+        const row = document.getElementById(`${config.prefix}-row-${item.id}`);
+        const inp = document.getElementById(`${config.prefix}-input-${item.id}`);
+        const stepEl = document.getElementById(`${config.prefix}-step-${item.id}`);
+        const statusEl = document.getElementById(`${config.prefix}-status-${item.id}`);
+        const showBtn = document.getElementById(`${config.prefix}-show-${item.id}`);
+
+        row.className = 'practice-row solved';
+        inp.value = item.answer;
+        inp.readOnly = true;
+        if (stepEl) stepEl.textContent = `${item.stepText} = ${item.answer}`;
+        statusEl.className = 'row-status-tag ok';
+        statusEl.textContent = '✓ Correct';
+        if (showBtn) showBtn.classList.add('hidden');
+
+        updateHud();
+        focusNextUnsolved(idx);
+      }
+
+      function markWrong(idx) {
+        const item = state.items[idx];
+        if (!item) return;
+        const st = state.status[item.id];
+        if (st === 'solved' || st === 'revealed') return;
+
+        state.status[item.id] = 'wrong';
+        state.wrongAttempts += 1;
+
+        const row = document.getElementById(`${config.prefix}-row-${item.id}`);
+        const inp = document.getElementById(`${config.prefix}-input-${item.id}`);
+        const statusEl = document.getElementById(`${config.prefix}-status-${item.id}`);
+        const showBtn = document.getElementById(`${config.prefix}-show-${item.id}`);
+
+        row.className = 'practice-row wrong';
+        row.classList.remove('shake-anim');
+        void row.offsetWidth;
+        row.classList.add('shake-anim');
+
+        statusEl.className = 'row-status-tag err';
+        statusEl.textContent = 'Wrong — retry!';
+        if (showBtn) showBtn.classList.add('pulse-hint');
+
+        updateHud();
+        inp.focus();
+        inp.select();
+      }
+
+      function revealOne(idx) {
+        const item = state.items[idx];
+        if (!item) return;
+        const st = state.status[item.id];
+        if (st === 'solved' || st === 'revealed') return;
+
+        state.status[item.id] = 'revealed';
+
+        const row = document.getElementById(`${config.prefix}-row-${item.id}`);
+        const inp = document.getElementById(`${config.prefix}-input-${item.id}`);
+        const stepEl = document.getElementById(`${config.prefix}-step-${item.id}`);
+        const statusEl = document.getElementById(`${config.prefix}-status-${item.id}`);
+        const showBtn = document.getElementById(`${config.prefix}-show-${item.id}`);
+
+        row.className = 'practice-row revealed';
+        inp.value = item.answer;
+        inp.readOnly = true;
+        if (stepEl) stepEl.textContent = `${item.stepText} = ${item.answer}`;
+        statusEl.className = 'row-status-tag shown';
+        statusEl.textContent = 'Shown';
+        if (showBtn) showBtn.classList.add('hidden');
+
+        updateHud();
+        focusNextUnsolved(idx);
+      }
+
+      function showAll() {
+        state.items.forEach((item, idx) => {
+          const st = state.status[item.id];
+          if (st !== 'solved' && st !== 'revealed') {
+            state.status[item.id] = 'revealed';
+            const row = document.getElementById(`${config.prefix}-row-${item.id}`);
+            const inp = document.getElementById(`${config.prefix}-input-${item.id}`);
+            const stepEl = document.getElementById(`${config.prefix}-step-${item.id}`);
+            const statusEl = document.getElementById(`${config.prefix}-status-${item.id}`);
+            const showBtn = document.getElementById(`${config.prefix}-show-${item.id}`);
+
+            row.className = 'practice-row revealed';
+            inp.value = item.answer;
+            inp.readOnly = true;
+            if (stepEl) stepEl.textContent = `${item.stepText} = ${item.answer}`;
+            statusEl.className = 'row-status-tag shown';
+            statusEl.textContent = 'Shown';
+            if (showBtn) showBtn.classList.add('hidden');
+          }
+        });
+        updateHud();
+      }
+
+      function handleInput(idx, e) {
+        const item = state.items[idx];
+        const st = state.status[item.id];
+        if (st === 'solved' || st === 'revealed') return;
+
+        const raw = e.target.value.trim();
+        const expectedStr = String(item.answer);
+
+        if (st === 'wrong') {
+          state.status[item.id] = 'unsolved';
+          document.getElementById(`${config.prefix}-row-${item.id}`).className = 'practice-row';
+          document.getElementById(`${config.prefix}-status-${item.id}`).textContent = '';
+        }
+
+        if (raw === '') return;
+
+        // Exact match -> lock green, show step, and immediately move cursor to next item!
+        if (Number(raw) === item.answer && raw === expectedStr) {
+          markSolved(idx);
+          return;
+        }
+
+        // Flag wrong immediately if typed digits exceed expected length or cannot be a valid prefix
+        if (raw.length >= expectedStr.length && !expectedStr.startsWith(raw)) {
+          markWrong(idx);
+        }
+      }
+
+      function handleKeyDown(idx, e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const item = state.items[idx];
+          const st = state.status[item.id];
+          if (st === 'solved' || st === 'revealed') {
+            focusNextUnsolved(idx);
+            return;
+          }
+          const raw = e.target.value.trim();
+          if (raw !== '' && Number(raw) === item.answer) {
+            markSolved(idx);
+          } else {
+            markWrong(idx);
+          }
+        }
+      }
+
+      function render(items, autoFocusFirst = true) {
+        state.items = items;
+        state.status = {};
+        state.wrongAttempts = 0;
+
+        const grid = document.getElementById(config.gridElId);
+        grid.innerHTML = '';
+
+        items.forEach((item, idx) => {
+          state.status[item.id] = 'unsolved';
+
+          const row = document.createElement('div');
+          row.id = `${config.prefix}-row-${item.id}`;
+          row.className = 'practice-row';
+          row.innerHTML = `
+            <div class="row-left-info">
+              <span class="row-equation">${item.prompt}</span>
+              <span id="${config.prefix}-step-${item.id}" class="row-sub-step">${item.hintStep || ''}</span>
+            </div>
+            <div class="row-input-wrap">
+              <input
+                type="number"
+                inputmode="numeric"
+                id="${config.prefix}-input-${item.id}"
+                class="row-answer-input"
+                placeholder="?"
+                aria-label="${item.ariaLabel}"
+                autocomplete="off"
+              />
+              <span id="${config.prefix}-status-${item.id}" class="row-status-tag"></span>
+              <button
+                type="button"
+                id="${config.prefix}-show-${item.id}"
+                class="btn btn-reveal btn-sm"
+                title="Reveal exact answer"
+              >Show Answer</button>
+            </div>
+          `;
+          grid.appendChild(row);
+
+          const inp = row.querySelector(`#${config.prefix}-input-${item.id}`);
+          const showBtn = row.querySelector(`#${config.prefix}-show-${item.id}`);
+
+          inp.addEventListener('input', (ev) => handleInput(idx, ev));
+          inp.addEventListener('keydown', (ev) => handleKeyDown(idx, ev));
+          showBtn.addEventListener('click', () => revealOne(idx));
+        });
+
+        updateHud();
+
+        if (autoFocusFirst && items.length > 0) {
+          setTimeout(() => focusNextUnsolved(-1), 40);
+        }
+      }
+
+      return {
+        render,
+        showAll,
+        focusItem,
+        focusFirst: () => focusNextUnsolved(-1)
+      };
+    }
+
+    /**
+     * 3. TablesModule: Multiplication Tables (1–100, Max 25 Times).
+     */
+    const TablesModule = (() => {
+      const MAX_MULTIPLES = 25;
+      let tableNumber = 7;
+      let multiplesCount = 10;
+
+      const session = createPracticeSession({
+        prefix: 'tbl',
+        gridElId: 'tblPracticeGrid',
+        solvedElId: 'tblSolved',
+        totalElId: 'tblTotal',
+        wrongElId: 'tblWrong',
+        shownElId: 'tblShown',
+        progressElId: 'tblProgressFill',
+        bannerElId: 'tblCompletionBanner',
+        getNextBatchInfo: () => {
+          if (tableNumber < 100) {
+            return {
+              label: `Next: Table of ${tableNumber + 1}`,
+              action: () => {
+                document.getElementById('tableNumberInput').value = tableNumber + 1;
+                loadTable(true);
+              }
+            };
+          }
+          return null;
+        }
+      });
+
+      function showError(msg) {
+        const el = document.getElementById('tableError');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function clearError() {
+        const el = document.getElementById('tableError');
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+
+      function syncPresets(mult) {
+        document.querySelectorAll('#section-tables .seg-btn[data-mult]').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.mult) === mult);
+        });
+      }
+
+      function setMultiples(mult) {
+        clearError();
+        if (!Number.isInteger(mult) || mult < 1 || mult > MAX_MULTIPLES) {
+          showError(`Multiples limit must be between 1 and ${MAX_MULTIPLES} times.`);
+          return;
+        }
+        multiplesCount = mult;
+        document.getElementById('tableCustomMultiplesInput').value = mult;
+        syncPresets(mult);
+        loadTable(true);
+      }
+
+      function stepTable(delta) {
+        const input = document.getElementById('tableNumberInput');
+        let cur = parseInt(input.value, 10);
+        if (isNaN(cur)) cur = tableNumber;
+        input.value = Math.max(1, Math.min(100, cur + delta));
+        loadTable(true);
+      }
+
+      function buildItems() {
+        const items = [];
+        for (let m = 1; m <= multiplesCount; m++) {
+          items.push({
+            id: m,
+            prompt: `${tableNumber} × ${m} =`,
+            hintStep: `Multiple #${m}`,
+            stepText: `${tableNumber} × ${m}`,
+            answer: tableNumber * m,
+            ariaLabel: `${tableNumber} times ${m}`
+          });
+        }
+        return items;
+      }
+
+      function loadTable(autoFocus = true) {
+        clearError();
+        const tblRaw = document.getElementById('tableNumberInput').value.trim();
+        const multRaw = document.getElementById('tableCustomMultiplesInput').value.trim();
+
+        const tblVal = Number(tblRaw);
+        const multVal = Number(multRaw);
+
+        if (!tblRaw || !Number.isInteger(tblVal) || tblVal < 1 || tblVal > 100) {
+          showError('Please enter a valid table number between 1 and 100.');
+          return;
+        }
+        if (!multRaw || !Number.isInteger(multVal) || multVal < 1 || multVal > MAX_MULTIPLES) {
+          showError(`Multiples limit cannot exceed ${MAX_MULTIPLES} times. Enter a value from 1 to ${MAX_MULTIPLES}.`);
+          return;
+        }
+
+        tableNumber = tblVal;
+        multiplesCount = multVal;
+        syncPresets(multVal);
+        document.getElementById('tableHeading').textContent = `Table of ${tableNumber} (1 to ${multiplesCount} Times)`;
+        session.render(buildItems(), autoFocus);
+      }
+
+      function reset() {
+        clearError();
+        session.render(buildItems(), true);
+      }
+
+      function init() {
+        document.getElementById('tableNumberInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') loadTable(true);
+        });
+        document.getElementById('tableCustomMultiplesInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') loadTable(true);
+        });
+        loadTable(false);
+      }
+
+      return {
+        setMultiples,
+        stepTable,
+        loadTable,
+        showAll: () => session.showAll(),
+        focusFirst: () => session.focusFirst(),
+        reset,
+        init
+      };
+    })();
+
+    /**
+     * 4. SquaresModule: Interactive Squares Practice (1–50).
+     */
+    const SquaresModule = (() => {
+      let rangeStart = 1;
+      let rangeEnd = 10;
+      let rangeKey = '1-10';
+
+      const session = createPracticeSession({
+        prefix: 'sq',
+        gridElId: 'sqPracticeGrid',
+        solvedElId: 'sqSolved',
+        totalElId: 'sqTotal',
+        wrongElId: 'sqWrong',
+        shownElId: 'sqShown',
+        progressElId: 'sqProgressFill',
+        bannerElId: 'sqCompletionBanner',
+        getNextBatchInfo: () => {
+          if (rangeEnd < 50) {
+            const nextStart = rangeEnd + 1;
+            const nextEnd = Math.min(50, rangeEnd + 10);
+            return {
+              label: `Next: ${nextStart}² to ${nextEnd}²`,
+              action: () => setRange(nextStart, nextEnd, `${nextStart}-${nextEnd}`, true)
+            };
+          }
+          return null;
+        }
+      });
+
+      function showError(msg) {
+        const el = document.getElementById('squareError');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function clearError() {
+        const el = document.getElementById('squareError');
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+
+      function buildItems() {
+        const items = [];
+        for (let n = rangeStart; n <= rangeEnd; n++) {
+          items.push({
+            id: n,
+            prompt: `${n}² =`,
+            hintStep: `${n} × ${n}`,
+            stepText: `${n} × ${n}`,
+            answer: n * n,
+            ariaLabel: `Square of ${n}`
+          });
+        }
+        return items;
+      }
+
+      function setRange(start, end, key, autoFocus = true) {
+        clearError();
+        rangeStart = start;
+        rangeEnd = end;
+        rangeKey = key;
+
+        document.querySelectorAll('#section-squares .seg-btn[data-sqrange]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.sqrange === key);
+        });
+
+        document.getElementById('sqHeading').textContent = `Squares Practice: ${start}² to ${end}²`;
+        session.render(buildItems(), autoFocus);
+      }
+
+      function quickJump() {
+        clearError();
+        const raw = document.getElementById('sqJumpInput').value.trim();
+        const val = Number(raw);
+
+        if (!raw || !Number.isInteger(val) || val < 1 || val > 50) {
+          showError('Please enter a valid number between 1 and 50 to jump to its square.');
+          return;
+        }
+
+        // Ensure the target number is visible in the current range
+        if (val < rangeStart || val > rangeEnd) {
+          const bucketStart = Math.floor((val - 1) / 10) * 10 + 1;
+          const bucketEnd = bucketStart + 9;
+          setRange(bucketStart, bucketEnd, `${bucketStart}-${bucketEnd}`, false);
+        }
+
+        setTimeout(() => session.focusItem(val, true), 50);
+      }
+
+      function reset() {
+        clearError();
+        session.render(buildItems(), true);
+      }
+
+      function init() {
+        document.getElementById('sqJumpInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') quickJump();
+        });
+        setRange(1, 10, '1-10', false);
+      }
+
+      return {
+        setRange,
+        quickJump,
+        showAll: () => session.showAll(),
+        focusFirst: () => session.focusFirst(),
+        reset,
+        init
+      };
+    })();
+
+    /**
+     * 5. CubesModule: Interactive Cubes Practice (1–30).
+     */
+    const CubesModule = (() => {
+      let rangeStart = 1;
+      let rangeEnd = 10;
+      let rangeKey = '1-10';
+
+      const session = createPracticeSession({
+        prefix: 'cb',
+        gridElId: 'cbPracticeGrid',
+        solvedElId: 'cbSolved',
+        totalElId: 'cbTotal',
+        wrongElId: 'cbWrong',
+        shownElId: 'cbShown',
+        progressElId: 'cbProgressFill',
+        bannerElId: 'cbCompletionBanner',
+        getNextBatchInfo: () => {
+          if (rangeEnd < 30) {
+            const nextStart = rangeEnd + 1;
+            const nextEnd = Math.min(30, rangeEnd + 10);
+            return {
+              label: `Next: ${nextStart}³ to ${nextEnd}³`,
+              action: () => setRange(nextStart, nextEnd, `${nextStart}-${nextEnd}`, true)
+            };
+          }
+          return null;
+        }
+      });
+
+      function showError(msg) {
+        const el = document.getElementById('cubeError');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function clearError() {
+        const el = document.getElementById('cubeError');
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+
+      function buildItems() {
+        const items = [];
+        for (let n = rangeStart; n <= rangeEnd; n++) {
+          items.push({
+            id: n,
+            prompt: `${n}³ =`,
+            hintStep: `${n} × ${n} × ${n}`,
+            stepText: `${n} × ${n} × ${n}`,
+            answer: n * n * n,
+            ariaLabel: `Cube of ${n}`
+          });
+        }
+        return items;
+      }
+
+      function setRange(start, end, key, autoFocus = true) {
+        clearError();
+        rangeStart = start;
+        rangeEnd = end;
+        rangeKey = key;
+
+        document.querySelectorAll('#section-cubes .seg-btn[data-cbrange]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.cbrange === key);
+        });
+
+        document.getElementById('cbHeading').textContent = `Cubes Practice: ${start}³ to ${end}³`;
+        session.render(buildItems(), autoFocus);
+      }
+
+      function quickJump() {
+        clearError();
+        const raw = document.getElementById('cbJumpInput').value.trim();
+        const val = Number(raw);
+
+        if (!raw || !Number.isInteger(val) || val < 1 || val > 30) {
+          showError('Please enter a valid number between 1 and 30 to jump to its cube.');
+          return;
+        }
+
+        if (val < rangeStart || val > rangeEnd) {
+          const bucketStart = Math.floor((val - 1) / 10) * 10 + 1;
+          const bucketEnd = bucketStart + 9;
+          setRange(bucketStart, bucketEnd, `${bucketStart}-${bucketEnd}`, false);
+        }
+
+        setTimeout(() => session.focusItem(val, true), 50);
+      }
+
+      function reset() {
+        clearError();
+        session.render(buildItems(), true);
+      }
+
+      function init() {
+        document.getElementById('cbJumpInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') quickJump();
+        });
+        setRange(1, 10, '1-10', false);
+      }
+
+      return {
+        setRange,
+        quickJump,
+        showAll: () => session.showAll(),
+        focusFirst: () => session.focusFirst(),
+        reset,
+        init
+      };
+    })();
+
+    /**
+     * 6. QuizEngine: Dynamic Typed-Answer Quiz with Auto-Advance on Exact Answer,
+     *    Unlimited Retries on Wrong Answer, Show Answer Button, and 30s Timer.
+     */
+    const QuizEngine = (() => {
+      const SECONDS_PER_QUESTION = 30;
+      const MAX_MULTIPLES_LIMIT = 25;
+
+      const state = {
+        category: 'tables',        // 'tables' | 'squares' | 'cubes' | 'mixed'
+        difficulty: 'easy',        // 'easy' | 'medium' | 'hard'
+        totalQuestions: 10,        // 5 | 10 | 15
+        multiplesLimit: 10,        // 1..25
+        currentIndex: 0,
+        solvedCount: 0,
+        shownOrTimeoutCount: 0,
+        wrongTriesCount: 0,
+        isResolved: false,
+        currentQuestion: null,
+        lastSignature: '',
+        timeLeft: SECONDS_PER_QUESTION,
+        timerId: null,
+        advanceTimeoutId: null
+      };
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function showSetupError(msg) {
+        const box = document.getElementById('quizSetupError');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+
+      function clearSetupError() {
+        const box = document.getElementById('quizSetupError');
+        box.textContent = '';
+        box.classList.add('hidden');
+      }
+
+      function clearTimers() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        if (state.advanceTimeoutId !== null) {
+          clearTimeout(state.advanceTimeoutId);
+          state.advanceTimeoutId = null;
+        }
+      }
+
+      function selectCategory(cat) {
+        state.category = cat;
+        document.querySelectorAll('.quiz-cat-card').forEach((card) => {
+          card.classList.toggle('selected', card.dataset.category === cat);
+        });
+        const showMult = cat === 'tables' || cat === 'mixed';
+        document.getElementById('quizMultiplesConfig').classList.toggle('hidden', !showMult);
+      }
+
+      function selectDifficulty(diff) {
+        state.difficulty = diff;
+        document.querySelectorAll('.diff-btn[data-diff]').forEach((btn) => {
+          btn.classList.toggle('selected', btn.dataset.diff === diff);
+        });
+      }
+
+      function selectQuestionCount(count) {
+        state.totalQuestions = count;
+        document.querySelectorAll('.diff-btn[data-qcount]').forEach((btn) => {
+          btn.classList.toggle('selected', Number(btn.dataset.qcount) === count);
+        });
+      }
+
+      function setMultiplesLimit(limit) {
+        clearSetupError();
+        if (!Number.isInteger(limit) || limit < 1 || limit > MAX_MULTIPLES_LIMIT) {
+          showSetupError(`Multiples cap must be between 1 and ${MAX_MULTIPLES_LIMIT}.`);
+          return;
+        }
+        state.multiplesLimit = limit;
+        document.getElementById('quizCustomMultInput').value = limit;
+        document.querySelectorAll('#section-quiz .seg-btn[data-qmult]').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.qmult) === limit);
+        });
+      }
+
+      function buildQuestion() {
+        const topics = ['tables', 'squares', 'cubes'];
+        const chosenTopic = state.category === 'mixed'
+          ? topics[randInt(0, topics.length - 1)]
+          : state.category;
+
+        let q = null;
+        let safety = 0;
+
+        do {
+          safety++;
+          if (chosenTopic === 'tables') {
+            let a;
+            if (state.difficulty === 'easy') a = randInt(1, 12);
+            else if (state.difficulty === 'medium') a = randInt(13, 45);
+            else a = randInt(46, 100);
+
+            const b = randInt(1, state.multiplesLimit);
+            const ans = a * b;
+            q = {
+              signature: `T:${a}x${b}`,
+              topicLabel: `Multiplication Tables (Up to ${state.multiplesLimit}×)`,
+              prompt: `${a} × ${b} = ?`,
+              stepExplanation: `${a} × ${b} = ${ans}`,
+              answer: ans
+            };
+          } else if (chosenTopic === 'squares') {
+            let n;
+            if (state.difficulty === 'easy') n = randInt(1, 15);
+            else if (state.difficulty === 'medium') n = randInt(16, 35);
+            else n = randInt(36, 50);
+
+            const ans = n * n;
+            q = {
+              signature: `S:${n}`,
+              topicLabel: 'Squares of Numbers (1–50)',
+              prompt: `${n}² = ?`,
+              stepExplanation: `${n} × ${n} = ${ans}`,
+              answer: ans
+            };
+          } else {
+            let n;
+            if (state.difficulty === 'easy') n = randInt(1, 10);
+            else if (state.difficulty === 'medium') n = randInt(11, 20);
+            else n = randInt(21, 30);
+
+            const ans = n * n * n;
+            q = {
+              signature: `C:${n}`,
+              topicLabel: 'Cubes of Numbers (1–30)',
+              prompt: `${n}³ = ?`,
+              stepExplanation: `${n} × ${n} × ${n} = ${ans}`,
+              answer: ans
+            };
+          }
+        } while (q.signature === state.lastSignature && safety < 15);
+
+        state.lastSignature = q.signature;
+        return q;
+      }
+
+      function updateTimerDisplay() {
+        const badge = document.getElementById('quizTimerBadge');
+        badge.textContent = `${state.timeLeft}s`;
+        badge.classList.remove('warning', 'danger');
+        if (state.timeLeft <= 5) badge.classList.add('danger');
+        else if (state.timeLeft <= 10) badge.classList.add('warning');
+      }
+
+      function startTimer() {
+        clearTimers();
+        state.timeLeft = SECONDS_PER_QUESTION;
+        updateTimerDisplay();
+
+        state.timerId = setInterval(() => {
+          state.timeLeft -= 1;
+          updateTimerDisplay();
+          if (state.timeLeft <= 0) {
+            clearTimers();
+            handleTimeUp();
+          }
+        }, 1000);
+      }
+
+      function updateHudCounters() {
+        document.getElementById('quizSolvedCount').textContent = state.solvedCount;
+        document.getElementById('quizIncorrectTotalCount').textContent = state.shownOrTimeoutCount;
+      }
+
+      function renderQuestion() {
+        state.isResolved = false;
+        state.currentQuestion = buildQuestion();
+
+        const qNum = state.currentIndex + 1;
+        document.getElementById('quizProgressLabel').textContent = `Question ${qNum} of ${state.totalQuestions}`;
+        document.getElementById('quizProgressFill').style.width = `${(qNum / state.totalQuestions) * 100}%`;
+        updateHudCounters();
+
+        const qBox = document.getElementById('quizQuestionBox');
+        qBox.className = 'question-box';
+
+        document.getElementById('quizTopicTag').textContent = state.currentQuestion.topicLabel;
+        document.getElementById('quizQuestionText').textContent = state.currentQuestion.prompt;
+
+        const input = document.getElementById('quizAnswerInput');
+        input.value = '';
+        input.readOnly = false;
+        input.className = 'quiz-typed-input';
+
+        const feedbackBox = document.getElementById('quizFeedbackBox');
+        feedbackBox.className = 'quiz-feedback hidden';
+        feedbackBox.textContent = '';
+
+        document.getElementById('quizSubmitBtn').classList.remove('hidden');
+        const showBtn = document.getElementById('quizShowAnswerBtn');
+        showBtn.classList.remove('hidden', 'pulse-hint');
+
+        const nextBtn = document.getElementById('quizNextBtn');
+        nextBtn.classList.add('hidden');
+        nextBtn.textContent = qNum === state.totalQuestions ? 'See Results' : 'Next Question';
+
+        startTimer();
+        setTimeout(() => input.focus(), 40);
+      }
+
+      function handleCorrectResolution() {
+        if (state.isResolved) return;
+        state.isResolved = true;
+        state.solvedCount += 1;
+        clearTimers();
+        updateHudCounters();
+
+        const input = document.getElementById('quizAnswerInput');
+        input.value = state.currentQuestion.answer;
+        input.readOnly = true;
+        input.className = 'quiz-typed-input input-correct';
+
+        document.getElementById('quizQuestionBox').className = 'question-box state-correct';
+
+        const feedbackBox = document.getElementById('quizFeedbackBox');
+        feedbackBox.className = 'quiz-feedback success';
+        feedbackBox.textContent = `✓ Correct! ${state.currentQuestion.stepExplanation} — Advancing...`;
+
+        document.getElementById('quizSubmitBtn').classList.add('hidden');
+        document.getElementById('quizShowAnswerBtn').classList.add('hidden');
+        document.getElementById('quizNextBtn').classList.remove('hidden');
+
+        // Auto-advance to the next question after 700ms confirmation
+        state.advanceTimeoutId = setTimeout(() => {
+          if (state.isResolved) {
+            nextQuestion();
+          }
+        }, 700);
+      }
+
+      function handleLiveInput(e) {
+        if (state.isResolved) return;
+        const raw = e.target.value.trim();
+        const ans = state.currentQuestion.answer;
+        const ansStr = String(ans);
+
+        if (raw === '') return;
+
+        // Auto-validate & auto-advance as soon as exact integer is typed!
+        if (Number(raw) === ans && raw === ansStr) {
+          handleCorrectResolution();
+        }
+      }
+
+      function submitAnswer() {
+        if (state.isResolved) return;
+
+        const input = document.getElementById('quizAnswerInput');
+        const raw = input.value.trim();
+        const feedbackBox = document.getElementById('quizFeedbackBox');
+
+        if (raw === '') {
+          feedbackBox.className = 'quiz-feedback error';
+          feedbackBox.textContent = 'Please enter a number first, or click Show Answer.';
+          input.focus();
+          return;
+        }
+
+        const userVal = Number(raw);
+        if (userVal === state.currentQuestion.answer) {
+          handleCorrectResolution();
+        } else {
+          // Wrong Answer: Allow unlimited retries before timer expires
+          state.wrongTriesCount += 1;
+
+          const qBox = document.getElementById('quizQuestionBox');
+          qBox.className = 'question-box state-wrong';
+          qBox.classList.remove('shake-anim');
+          void qBox.offsetWidth;
+          qBox.classList.add('shake-anim');
+
+          input.className = 'quiz-typed-input input-wrong';
+          document.getElementById('quizShowAnswerBtn').classList.add('pulse-hint');
+
+          feedbackBox.className = 'quiz-feedback error';
+          feedbackBox.textContent = `✗ Incorrect (${userVal}). Try entering another answer, or click "Show Answer".`;
+
+          input.focus();
+          input.select();
+        }
+      }
+
+      function revealAnswer() {
+        if (state.isResolved) return;
+        state.isResolved = true;
+        state.shownOrTimeoutCount += 1;
+        clearTimers();
+        updateHudCounters();
+
+        const input = document.getElementById('quizAnswerInput');
+        input.value = state.currentQuestion.answer;
+        input.readOnly = true;
+        input.className = 'quiz-typed-input input-revealed';
+
+        document.getElementById('quizQuestionBox').className = 'question-box state-revealed';
+
+        const feedbackBox = document.getElementById('quizFeedbackBox');
+        feedbackBox.className = 'quiz-feedback revealed';
+        feedbackBox.textContent = `Answer Shown: ${state.currentQuestion.stepExplanation}`;
+
+        document.getElementById('quizSubmitBtn').classList.add('hidden');
+        document.getElementById('quizShowAnswerBtn').classList.add('hidden');
+        document.getElementById('quizNextBtn').classList.remove('hidden');
+      }
+
+      function handleTimeUp() {
+        if (state.isResolved) return;
+        state.isResolved = true;
+        state.shownOrTimeoutCount += 1;
+        updateHudCounters();
+
+        const input = document.getElementById('quizAnswerInput');
+        input.value = state.currentQuestion.answer;
+        input.readOnly = true;
+        input.className = 'quiz-typed-input input-revealed';
+
+        document.getElementById('quizQuestionBox').className = 'question-box state-revealed';
+
+        const feedbackBox = document.getElementById('quizFeedbackBox');
+        feedbackBox.className = 'quiz-feedback error';
+        feedbackBox.textContent = `Time's up! Correct answer: ${state.currentQuestion.stepExplanation}`;
+
+        document.getElementById('quizSubmitBtn').classList.add('hidden');
+        document.getElementById('quizShowAnswerBtn').classList.add('hidden');
+        document.getElementById('quizNextBtn').classList.remove('hidden');
+      }
+
+      function nextQuestion() {
+        clearTimers();
+        if (state.currentIndex + 1 < state.totalQuestions) {
+          state.currentIndex += 1;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      function showResults() {
+        clearTimers();
+        document.getElementById('quizActiveView').classList.add('hidden');
+        document.getElementById('quizResultsView').classList.remove('hidden');
+
+        const accuracy = Math.round((state.solvedCount / state.totalQuestions) * 100);
+        const finalScore = state.solvedCount * 10;
+
+        document.getElementById('resAccuracyRing').textContent = `${accuracy}%`;
+        document.getElementById('resTotal').textContent = state.totalQuestions;
+        document.getElementById('resSolved').textContent = state.solvedCount;
+        document.getElementById('resIncorrectOrShown').textContent = state.shownOrTimeoutCount;
+        document.getElementById('resWrongTries').textContent = state.wrongTriesCount;
+        document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+        document.getElementById('resFinalScore').textContent = `${finalScore} pts`;
+
+        let headline = 'Keep Practicing!';
+        if (accuracy === 100 && state.wrongTriesCount === 0) headline = 'Flawless Victory! Maths Master!';
+        else if (accuracy >= 80) headline = 'Outstanding Work!';
+        else if (accuracy >= 60) headline = 'Great Effort!';
+
+        document.getElementById('resHeadline').textContent = headline;
+      }
+
+      function startQuiz() {
+        clearSetupError();
+        if (state.category === 'tables' || state.category === 'mixed') {
+          const customRaw = document.getElementById('quizCustomMultInput').value.trim();
+          const customMult = Number(customRaw);
+          if (!customRaw || !Number.isInteger(customMult) || customMult < 1 || customMult > MAX_MULTIPLES_LIMIT) {
+            showSetupError(`Multiples cap must be between 1 and ${MAX_MULTIPLES_LIMIT}.`);
+            return;
+          }
+          state.multiplesLimit = customMult;
+        }
+
+        clearTimers();
+        state.currentIndex = 0;
+        state.solvedCount = 0;
+        state.shownOrTimeoutCount = 0;
+        state.wrongTriesCount = 0;
+        state.lastSignature = '';
+
+        document.getElementById('quizSetupView').classList.add('hidden');
+        document.getElementById('quizResultsView').classList.add('hidden');
+        document.getElementById('quizActiveView').classList.remove('hidden');
+
+        renderQuestion();
+      }
+
+      function resetToSetup() {
+        clearTimers();
+        clearSetupError();
+        document.getElementById('quizActiveView').classList.add('hidden');
+        document.getElementById('quizResultsView').classList.add('hidden');
+        document.getElementById('quizSetupView').classList.remove('hidden');
+      }
+
+      function init() {
+        document.getElementById('quizCustomMultInput').addEventListener('change', (e) => {
+          const val = Number(e.target.value.trim());
+          if (Number.isInteger(val) && val >= 1 && val <= MAX_MULTIPLES_LIMIT) {
+            setMultiplesLimit(val);
+          } else {
+            showSetupError(`Multiples cap cannot exceed ${MAX_MULTIPLES_LIMIT}.`);
+          }
+        });
+
+        const ansInput = document.getElementById('quizAnswerInput');
+        ansInput.addEventListener('input', handleLiveInput);
+        ansInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (state.isResolved) {
+              nextQuestion();
+            } else {
+              submitAnswer();
+            }
+          }
+        });
+      }
+
+      return {
+        selectCategory,
+        selectDifficulty,
+        selectQuestionCount,
+        setMultiplesLimit,
+        startQuiz,
+        submitAnswer,
+        revealAnswer,
+        nextQuestion,
+        resetToSetup,
+        stopTimer: clearTimers,
+        init
+      };
+    })();
+
+    /**
+     * 7. Navigation: Smooth section routing with automatic input focus.
+     */
+    const Navigation = (() => {
+      const SECTIONS = ['home', 'tables', 'squares', 'cubes', 'quiz'];
+
+      function goTo(target, focusFirstInput = false) {
+        if (!SECTIONS.includes(target)) return;
+
+        if (target !== 'quiz') {
+          QuizEngine.stopTimer();
+        }
+
+        SECTIONS.forEach((sec) => {
+          const el = document.getElementById(`section-${sec}`);
+          if (el) el.classList.toggle('hidden', sec !== target);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.target === target);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (focusFirstInput) {
+          setTimeout(() => {
+            if (target === 'tables') TablesModule.focusFirst();
+            else if (target === 'squares') SquaresModule.focusFirst();
+            else if (target === 'cubes') CubesModule.focusFirst();
+          }, 80);
+        }
+      }
+
+      return { goTo };
+    })();
+
+    // Bootstrap all modules on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      ThemeManager.init();
+      TablesModule.init();
+      SquaresModule.init();
+      CubesModule.init();
+      QuizEngine.init();
+    });
+  </script>
+</body>
+</html>
